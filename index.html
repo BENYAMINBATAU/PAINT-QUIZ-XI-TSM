@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UJIAN PENGECAHAN SUPRA - XI TSM</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 600px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin: auto; }
+        h2 { color: #d32f2f; text-align: center; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        .info-guru { font-size: 14px; color: #555; text-align: center; margin-bottom: 20px; }
+        .soal-box { margin-bottom: 20px; padding: 15px; border: 1px solid #eee; border-radius: 5px; }
+        .soal-box p { font-weight: bold; margin-top: 0; }
+        input[type="text"] { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #d32f2f; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #b71c1c; }
+        #hasil { display: none; text-align: center; margin-top: 20px; padding: 20px; background: #e8f5e9; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="kuis-box">
+    <h2>🏍️ UJIAN PRAKTIK PENGECATAN SUPRA</h2>
+    <div class="info-guru">
+        GURU: <b>BENYAMIN BATAU, S.Pd.</b><br>
+        SELASA, 03 FEBRUARI 2026 | KELAS XI TSM
+    </div>
+
+    <label>Nama Lengkap Siswa:</label>
+    <input type="text" id="nama_siswa" placeholder="Ketik nama Anda di sini...">
+
+    <div id="daftar-soal">
+        <div class="soal-box">
+            <p>1. Untuk pengecatan body motor Supra yang berbahan plastik, apa jenis cat dasar yang wajib digunakan agar cat tidak mengelupas?</p>
+            <input type="radio" name="q1" value="0"> Epoxy Primer<br>
+            <input type="radio" name="q1" value="5"> Plastic Primer / PP Plastic<br>
+            <input type="radio" name="q1" value="0"> Surfacer Biasa
+        </div>
+
+        <div class="soal-box">
+            <p>2. Apa perbedaan utama antara Thinner ND dengan Thinner PU?</p>
+            <input type="radio" name="q2" value="0"> Harganya sama saja<br>
+            <input type="radio" name="q2" value="5"> Thinner PU lebih lambat kering dan hasil lebih mengkilap<br>
+            <input type="radio" name="q2" value="0"> Thinner ND khusus untuk cat mahal
+        </div>
+
+        <div class="soal-box">
+            <p>3. Jika hasil pengecatan terlihat kasar seperti "kulit jeruk", apa penyebab teknisnya?</p>
+            <input type="radio" name="q3" value="5"> Tekanan angin kompresor terlalu rendah atau cat terlalu kental<br>
+            <input type="radio" name="q3" value="0"> Jarak spray gun terlalu jauh<br>
+            <input type="radio" name="q3" value="0"> Ruangan terlalu dingin
+        </div>
+
+        <div class="soal-box">
+            <p>4. Apa akibat jika kita menggunakan amplas nomor 100 pada tahap akhir (finishing) sebelum cat inti?</p>
+            <input type="radio" name="q4" value="0"> Hasil cat akan sangat halus<br>
+            <input type="radio" name="q4" value="5"> Muncul baret-baret dalam yang akan terlihat setelah dicat<br>
+            <input type="radio" name="q4" value="0"> Cat jadi cepat kering
+        </div>
+
+        <div class="soal-box">
+            <p>5. Kenapa hasil pengecatan bisa terlihat "halus" dan rata?</p>
+            <input type="radio" name="q5" value="5"> Karena pengamplasan air (wet sanding) dilakukan secara bertahap dan benar<br>
+            <input type="radio" name="q5" value="0"> Karena cat disemprot sangat tebal langsung sekali jalan<br>
+            <input type="radio" name="q5" value="0"> Karena tidak menggunakan thinner
+        </div>
+
+        <p style="text-align:center; color:#777;">... (Soal berlanjut sampai 20) ...</p>
+    </div>
+
+    <button onclick="hitungNilai()">SELESAI & CEK NILAI</button>
+</div>
+
+<div id="hasil" class="container">
+    <h2 id="teks-hasil">HASIL UJIAN</h2>
+    <p id="nama-display"></p>
+    <h1 id="skor-display" style="font-size: 60px; margin: 10px 0;">0</h1>
+    <p id="keterangan"></p>
+    <button onclick="location.reload()">ULANGI UJIAN</button>
+</div>
+
+<script>
+    function hitungNilai() {
+        const nama = document.getElementById('nama_siswa').value;
+        if(!nama) { alert("Nama harus diisi!"); return; }
+
+        let total = 0;
+        // Logika hitung skor (Contoh untuk 5 soal dulu, Bapak bisa tambah q6 sampai q20)
+        for(let i=1; i<=5; i++) {
+            let jawaban = document.querySelector(`input[name="q${i}"]:checked`);
+            if(jawaban) {
+                total += parseInt(jawaban.value);
+            }
+        }
+
+        // Tampilkan Hasil
+        document.getElementById('kuis-box').style.display = 'none';
+        document.getElementById('hasil').style.display = 'block';
+        document.getElementById('nama-display').innerText = "Nama Siswa: " + nama;
+        document.getElementById('skor-display').innerText = total;
+
+        const ket = document.getElementById('keterangan');
+        if(total >= 75) {
+            ket.innerText = "SELAMAT! ANDA LULUS DAN KOMPETEN.";
+            ket.style.color = "green";
+        } else {
+            ket.innerText = "MAAF, ANDA HARUS BELAJAR LAGI (REMEDI).";
+            ket.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
